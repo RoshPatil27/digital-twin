@@ -1,0 +1,188 @@
+/* ============================================================
+   Personal Digital Twin — design tokens
+   Concept: a quiet, twilight "control room" for watching your own
+   working self. Two voices run through the whole app:
+     - amber  = you (what you logged, what actually happened)
+     - cyan   = the twin (predictions, model output, generated text)
+   That color split is the entire visual grammar — nothing else
+   competes with it.
+   ============================================================ */
+
+:root {
+  --bg: #0f1119;
+  --bg-panel: #171a26;
+  --bg-panel-raised: #1d2132;
+  --bg-inset: #0b0c13;
+  --border: #2a2f42;
+  --border-soft: #21253685;
+
+  --text: #eef0f6;
+  --text-muted: #9aa0b4;
+  --text-faint: #5f6579;
+
+  --you: #f2a65a;        /* amber — human-logged data */
+  --you-dim: #f2a65a26;
+  --twin: #5fe0d0;        /* cyan — model / AI output */
+  --twin-dim: #5fe0d026;
+  --danger: #e8697a;
+  --good: #7fd88f;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, #1b2a3a33, transparent 40%),
+    radial-gradient(circle at 85% 100%, #2a1f3a33, transparent 45%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+input, select, textarea, button {
+  font-size: 14px;
+}
+
+::selection {
+  background: var(--twin-dim);
+  color: var(--text);
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--twin);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- shared primitives ---------- */
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-l);
+  padding: 24px;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 16px 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--border);
+  background: var(--bg-panel-raised);
+  color: var(--text);
+  font-weight: 600;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+.btn:hover { border-color: var(--twin); }
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--twin) 0%, #3fb9ac 100%);
+  color: #08141a;
+  border: none;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+
+.btn-you {
+  background: linear-gradient(135deg, var(--you) 0%, #d9863f 100%);
+  color: #221204;
+  border: none;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.field label {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+.field input, .field select, .field textarea {
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  color: var(--text);
+  padding: 10px 12px;
+  font-family: var(--font-body);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--twin);
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.mono { font-family: var(--font-mono); }
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.error-banner {
+  background: #e8697a1a;
+  border: 1px solid #e8697a55;
+  color: var(--danger);
+  padding: 10px 14px;
+  border-radius: var(--radius-s);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
